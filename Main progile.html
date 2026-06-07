@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Emergency Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Main profile.css">
+    
+</head>
+<body>
+    <header>
+        <div class="pagecont">
+        <header class="site-h">
+            <div class="cont">
+                <div class="hwrap">
+                    <div class="blogo">
+                        <img src="1.png" alt="Sanad - Your First Health Support" class="logimg">
+                        <div class="btext">
+                            <h1 class="bn">Sanad</h1>
+                            <p class="btagline">Your First Health Support</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="main-n">
+                        <ul class="nav-lista">
+                            <li><a href="index.html" class="navit">Home</a></li>
+                            <li><a href="by java.html" class="navit">My Dashboard</a></li>
+                            <li><a href="Packages.html" class="navit">Packages</a></li>
+                            <li><a href="partner.html" class="navit">Our Partners</a></li>
+                            <li><a href="index.html#about" class="navit">About Sanad</a></li>
+                            <li><a href="#footer" class="navit">Contact Us</a></li>
+                        </ul>
+                    </nav>
+               
+            </div>
+        </div>
+    </header>
+
+    <main class="cont">
+        <div class="prohead">
+            <div class="userava">
+                <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+  <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+  <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+</svg>
+               <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="proinfo">
+                <h2 id="userNameDisplay">Your Medical Profile</h2>
+                <p>This information is accessible and editable for <strong>DOCTORS </strong>only</p>
+            </div>
+           
+        </div>
+
+        
+        <section class="card" id="personalInfoSection">
+            <div class="cardhead">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                <button class="btn-edit" data-section="personal">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="cardbo">
+                <div class="view-mode" id="personalView">
+                    <div class="inforo">
+                        <div class="info-i">
+                            <label>Full Name</label>
+                            <p id="fullNameView">Not specified</p>
+                        </div>
+                        <div class="info-i">
+                            <label>Phone Number</label>
+                            <p id="phoneView">Not specified</p>
+                        </div>
+                    </div>
+                    <div class="inforo">
+                        <div class="info-i">
+                            <label>Email Address</label>
+                            <p id="emailView">Not specified</p>
+                        </div>
+                        <div class="info-i">
+                            <label>Emergency Contact</label>
+                            <p id="emergencyContactView">Not specified</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="edit-mode" id="personalEdit" style="display: none;">
+                    <div class="formro">
+                        <div class="formgro">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="formgro">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+1 (123) 456-7890" required>
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+                    </div>
+                    <div class="formro">
+                        <div class="formgro">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="name@example.com" required>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+                        <div class="formgro">
+                            <label for="emergencyContact">Emergency Contact</label>
+                            <input type="text" id="emergencyContact" placeholder="Name & phone number">
+                        </div>
+                    </div>
+                    <div class="formact">
+                        <button type="button" class="btn btn-secondary btn-cancel" data-section="personal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-save" data-section="personal">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        
+        <div class="layout">
+          
+            <section class="card" id="chronicDiseasesSection">
+                <div class="cardhead">
+                    <h3><i class="fas fa-stethoscope"></i> Chronic Diseases</h3>
+                    <button class="btn-edit" data-section="chronic">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+                <div class="cardbo">
+                    <div class="view-mode" id="chronicView">
+                        <ul id="chronicDiseasesList">
+                            
+                            <li class="empty-state">No chronic diseases added</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="edit-mode" id="chronicEdit" style="display: none;">
+                        <div class="list-editor">
+                            <div class="list-input">
+                                <input type="text" id="newDisease" placeholder="Add a chronic disease">
+                                <button type="button" id="addDiseaseBtn" class="btn btn-small">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <ul id="chronicDiseasesEditList">
+                            
+                            </ul>
+                        </div>
+                        <div class="formact">
+                            <button type="button" class="btn btn-secondary btn-cancel" data-section="chronic">Cancel</button>
+                            <button type="button" class="btn btn-primary btn-save" data-section="chronic">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="card" id="allergiesSection">
+                <div class="cardhead">
+                    <h3><i class="fas fa-allergies"></i> Allergies</h3>
+                    <button class="btn-edit" data-section="allergies">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+                <div class="cardbo">
+                    <div class="view-mode" id="allergiesView">
+                        <ul id="allergiesList">
+                            
+                            <li class="empty-state">No allergies added</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="edit-mode" id="allergiesEdit" style="display: none;">
+                        <div class="listedi">
+                            <div class="list-input">
+                                <input type="text" id="newAllergy" placeholder="Add an allergy">
+                                <select id="allergySeverity">
+                                    <option value="Mild">Mild</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Severe">Severe</option>
+                                    <option value="Life-threatening">Life-threatening</option>
+                                </select>
+                                <button type="button" id="addAllergyBtn" class="btn btn-small">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <ul id="allergiesEditList">
+                                
+                            </ul>
+                        </div>
+                        <div class="formact">
+                            <button type="button" class="btn btn-secondary btn-cancel" data-section="allergies">Cancel</button>
+                            <button type="button" class="btn btn-primary btn-save" data-section="allergies">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+       
+        <section class="card" id="medicationsSection">
+            <div class="cardhead">
+                <h3><i class="fas fa-pills"></i> Current Medications</h3>
+                <button class="btn-edit" data-section="medications">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="cardbo">
+                <div class="view-mode" id="medicationsView">
+                    <ul id="medicationsList">
+                        
+                        <li class="empty-state">No medications added</li>
+                    </ul>
+                </div>
+                
+                <div class="edit-mode" id="medicationsEdit" style="display: none;">
+                    <div class="listedi">
+                        <div class="medication-input">
+                            <input type="text" id="medName" placeholder="Medication name">
+                            <input type="text" id="medDosage" placeholder="Dosage (e.g., 10mg)">
+                            <input type="text" id="medTiming" placeholder="Timing (e.g., Twice daily)">
+                            <button type="button" id="addMedicationBtn" class="btn btn-small">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <ul id="medicationsEditList">
+                           
+                        </ul>
+                    </div>
+                    <div class="formact">
+                        <button type="button" class="btn btn-secondary btn-cancel" data-section="medications">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-save" data-section="medications">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="card" id="medicalFilesSection">
+            <div class="cardhead">
+                <h3><i class="fas fa-file-medical"></i> Medical Files</h3>
+            </div>
+            <div class="cardbo">
+                <div class="file-upload-area">
+                    <div class="upload-instructions">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Upload medical reports, test results, or scan images</p>
+                        <p class="small">Supported formats: PDF, JPG, PNG (Max size: 5MB)</p>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple style="display: none;">
+                    <button type="button" id="uploadBtn" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Select Files
+                    </button>
+                </div>
+                
+                <div class="files-list" id="filesList">
+                    
+                    <div class="empty-state">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <p>No medical files uploaded yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="card" id="doctorNotesSection">
+            <div class="cardhead">
+                <h3><i class="fas fa-notes-medical"></i> Doctor Notes</h3>
+                <button class="btn-edit" data-section="notes">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="cardbo">
+                <div class="view-mode" id="notesView">
+                    <div id="doctorNotesView">
+                        <p>No doctor notes added yet.</p>
+                    </div>
+                </div>
+                
+                <div class="edit-mode" id="notesEdit" style="display: none;">
+                    <div class="formgro">
+                        <label for="doctorNotes">Notes from your doctor</label>
+                        <textarea id="doctorNotes" rows="6" placeholder="Enter any important notes from your doctor..."></textarea>
+                    </div>
+                    <div class="formact">
+                        <button type="button" class="btn btn-secondary btn-cancel" data-section="notes">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-save" data-section="notes">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+     <div class="header-actions">
+                    <button id="printBtn" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Print Medical Report
+                    </button>
+                </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText">Data saved successfully!</span>
+    </div>
+
+    <script src="Main profile.js"></script>
+</body>
+</html>

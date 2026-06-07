@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanad - Emergency Medical ID</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="by java.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <div class="pagecont">
+        <header class="siteH">
+            <div class="cont">
+                <div class="Wrap">
+                    <div class="logo">
+                        <img src="1.png" alt="Sanad - Your First Health Support" class="logo2">
+                        <div class="bt">
+                            <h1 class="bn">Sanad</h1>
+                            <p class="btl">Your First Health Support</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="ma">
+                        <ul class="navl">
+                            <li><a href="index.html" class="navit">Home</a></li>
+                            <li><a href="by java.html" class="navit">My Dashboard</a></li>
+                            <li><a href="Packages.html" class="navit">Packages</a></li>
+                            <li><a href="partner.html" class="navit">Our Partners</a></li>
+                            <li><a href="index.html#about" class="navit">About Sanad</a></li>
+                            <li><a href="#footer" class="navit">Contact Us</a></li>
+                        </ul>
+                         <a href="index.html">
+                    <button id="logout-btn" class="cta-btn logout-cta">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    </a>
+                    </nav>
+                    
+                </div>
+            </div>
+        </header>
+
+        
+        <div id="edit-modal" class="mo">
+            <div class="moc">
+                <div class="modalh">
+                    <i class="fas fa-edit"></i>
+                    <h2>Edit Emergency Information</h2>
+                    <button class="modc">&times;</button>
+                </div>
+                <div class="mobody">
+                    <form id="emergency-form">
+                        <div class="form-group">
+                            <label for="patient-name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="patient-name" placeholder="Enter patient's full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patient-age"><i class="fas fa-birthday-cake"></i> Age</label>
+                            <input type="text" id="patient-age" placeholder="Enter age">
+                        </div>
+                        
+                
+                        <div class="form-group">
+                            <label for="chronic-diseases"><i class="fas fa-diagnoses"></i> Chronic Diseases</label>
+                            <div class="chronic-diseases-grid" id="chronic-diseases-container">
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emergency-phone"><i class="fas fa-phone-alt"></i> Emergency Contact</label>
+                            <input type="tel" id="emergency-phone" placeholder="Enter emergency phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="secondary-contact"><i class="fas fa-phone"></i> Secondary Contact</label>
+                            <input type="tel" id="secondary-contact" placeholder="Enter secondary phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="allergies"><i class="fas fa-allergies"></i> Known Allergies</label>
+                            <textarea id="allergies" placeholder="List known allergies"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="blood-type"><i class="fas fa-tint"></i> Blood Type</label>
+                            <select id="blood-type">
+                                <option value="">Select Blood Type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medications"><i class="fas fa-pills"></i> Current Medications</label>
+                            <textarea id="medications" placeholder="List current medications"></textarea>
+                        </div>
+                    
+                    </form>
+                </div>
+                <div class="modalfoot">
+                    <button class="btn btn-secondary modal-close-btn">Cancel</button>
+                    <button id="save-changes" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <section id="dashboard" class="dashsec">
+                
+                <div class="dashboard-sections">
+                    
+                    
+                    <section id="emergency-section" class="dashactive">
+                        <div class="dash-c">
+                            <div class="cardheader">
+                                <h3><i class="fas fa-id-card"></i> Emergency Information</h3>
+                            </div>
+                            
+                            <div class="patientgrid">
+                                <div class="infocard">
+                                    <div class="infolabel">
+                                        <i class="fas fa-user"></i> Full Name
+                                    </div>
+                                    <div class="info-value" id="display-name">Jody Fathy El-Atar</div>
+                                </div>
+                                
+                                <div class="infocard">
+                                    <div class="infolabel">
+                                        <i class="fas fa-birthday-cake"></i> Age
+                                    </div>
+                                    <div class="infovalue" id="display-age">17 years old</div>
+                                </div>
+                                
+                                <div class="infocard highlight">
+                                    <div class="infolabel">
+                                        <i class="fas fa-exclamation-circle"></i> Medical Condition
+                                    </div>
+                                    <div class="infovalue">
+                                        <span class="conditiontag" id="display-condition">Type 1 Diabetes</span>
+                                        <div class="conditiondesc" id="display-condition-note">Insulin-dependent</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="infocard">
+                                    <div class="infolabel">
+                                        <i class="fas fa-tint"></i> Blood Type
+                                    </div>
+                                    <div class="infovalue" id="display-blood-type">O+</div>
+                                </div>
+                                
+                                <div class="infocard emergency">
+                                    <div class="infolabel">
+                                        <i class="fas fa-phone-alt"></i> Emergency Contact
+                                    </div>
+                                    <div class="infovalue">
+                                        <a href="tel:+201234567890" class="contactlink" id="display-phone">
+                                            <i class="fas fa-phone"></i> +20 123 456 7890
+                                        </a>
+                                        <div class="contactnote">Primary Guardian</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="infocard">
+                                    <div class="infolabel">
+                                        <i class="fas fa-allergies"></i> Known Allergies
+                                    </div>
+                                    <div class="infovalue" id="display-allergies">Penicillin (Anaphylaxis)</div>
+                                </div>
+                            </div>
+                            
+                           
+        
+                        </div>
+                    </section>
+                    
+                    
+                    <section id="instructions-section" class="dashcont">
+                        <div id="instructions-container">
+                           
+                        </div>
+                        
+                        <div class="contacts-ca">
+                            <h4><i class="fas fa-phone-alt"></i> Emergency Contacts</h4>
+                            <div class="contacts-li">
+                                <div class="contact-it">
+                                    <div class="contact-ty">Primary Guardian</div>
+                                    <div class="contact-num" id="display-contact-1">+20 123 456 7890</div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-ty">Secondary Contact</div>
+                                    <div class="contact-num" id="display-contact-2">+20 234 567 8901</div>
+                                </div>
+                                <div class="contact-it">
+                                    <div class="contact-ty">Local Hospital</div>
+                                    <div class="contact-num">+20 345 678 9012</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    
+                   <div class="dashnav">
+    
+    
+    <button class="dashbtn" data-section="instructions">
+        <i class="fas fa-first-aid"></i>
+        <span>Emergency Instructions</span>
+    </button>
+    
+    <a href="Main progile.html">
+        <button class="dashbtn" data-section="medical">
+            <i class="fas fa-file-medical-alt"></i>
+            <span>Medical History</span>
+        </button>
+    </a>
+    
+    <button id="edit-info-btn" class="dashbtn">
+        <i class="fas fa-edit"></i>
+        <span>Edit Information</span>
+    </button>
+</div>
+                
+
+<section>
+        <footer class="foot">
+            <div class="cont">
+                <div class="footercon">
+                    <div class="footcol">
+                        <h4>About Sanad</h4>
+                        <p class="footdesc">
+                            "Sanad" is a project that aims to provide innovative technical solutions to support patients in their health journey, by providing a secure and easily accessible digital health file.
+                        </p>
+                    </div>
+                    
+                    <div class="footcol">
+                        <h4>Quick Links</h4>
+                        <ul class="footlink">
+                            <li><a href="#dashboard" class="footerlink">Dashboard</a></li>
+                            <li><a href="Packages.html" class="footerlink">Packages</a></li>
+                            <li><a href="Our parterns.html" class="footerlink">Our Partners</a></li>
+                            <li><a href="#about" class="footerlink">About Sanad</a></li>
+                            <li><a href="#contact" class="footerlink">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footcol">
+                        <h4>Contact Us</h4>
+                        <ul class="footlink">
+                            <li><i class="fas fa-phone"></i> 01280144318</li>
+                            <li><i class="fas fa-envelope"></i> info@sand.com</li>
+                        </ul>
+                        <div class="socia">
+                            <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footcol">
+                        <h4>Support</h4>
+                        <ul class="footlink">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2026 Sanad. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        </section>
+    
+
+    <script src="by java.js"></script>
+
+
+    
+</body>
+</html>
